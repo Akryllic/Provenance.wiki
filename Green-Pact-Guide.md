@@ -28,7 +28,7 @@ Turning `RacialDrawbacks = 0` also disables Green Pact enforcement and immediate
 
 Provenance evaluates five layers when checking whether an object violates the pact:
 
-1. **Forbidden plants (`30` forms):** vanilla harvestable crops and wild flora trees (`TreeFloraMountainFlower*`, `TreeFloraWheat01`, `TreeFloraCabbage01`, `TreeFloraDeathBell*`, `TreeFloraNightshade*`, `TreeFloraSnowberry*`, `TreeFloraHangingMoss*`, `TreeGourdCluster01`, and siblings).
+1. **Forbidden plants (`32` forms):** vanilla harvestable crops and wild flora trees (`TreeFloraMountainFlower*`, `TreeFloraWheat01`, `TreeFloraCabbage01`, `TreeFloraDeathBell*`, `TreeFloraNightshade*`, `TreeFloraSnowberry*`, `TreeFloraHangingMoss*`, `TreeGourdCluster01`, and siblings) plus `TreeFloraNirnroot01` and `TreeFloraNirnrootRed01` (`ACTI`).
 2. **Forbidden trees (`51` forms):** Skyrim pine, snow pine, dead pine, and aspen trees (`36`) plus Solstheim ash pines (`15`).
 3. **Woodcutting Tweaks integration (optional):** if `Woodcutting Tweaks.esp` is installed and `bUseChoppableTreeList = 1`, every tree on `ANDR_ChoppableTreeList` is blocked automatically.
 4. **Forbidden produce (`45` forms + AE runtime check):** any flora or tree whose harvested produce item is `Firewood01` or one of `44` plant, mushroom, root, hive, or barnacle alchemy ingredients (`Skyrim.esm`, `Dawnguard.esm`, `Dragonborn.esm`), plus `RP_AloeVeraLeaves01` resolved by Editor ID at runtime when AE's `_ResourcePack.esl` is present.
@@ -65,7 +65,7 @@ To inspect any object in the world live, look at it in game, press `F7`, and ope
 | `MGEF` | `0xD09` | `Apo_Prov_Bosmer_OathPenaltyEffect` | Script archetype applying `0xD0A`; visible in Active Effects. |
 | `PERK` | `0xD0A` | `Apo_Prov_Bosmer_OathPenaltyPerk` | `EP 29 ModSpellMagnitude` `MultiplyValue 0` on `VendorItemFood` OR `VendorItemFoodRaw` when `Apo_Prov_Core_RacialNegativesSetting == 1`. |
 | `MESG` | `0xD0B` | `Apo_Prov_Bosmer_OathBrokenMsg` | `"The Green Pact forbids you this."` (fallback string in code if missing). |
-| `FLST` | `0xD0D` | `Apo_Prov_Bosmer_ForbiddenPlantsList` | `30` `TREE` flora base forms. |
+| `FLST` | `0xD0D` | `Apo_Prov_Bosmer_ForbiddenPlantsList` | `32` forbidden plant base forms (`30` `TREE` + `2` Nirnroot `ACTI`). |
 | `FLST` | `0xD0E` | `Apo_Prov_Bosmer_ForbiddenTreesList` | `51` `TREE` records (`36` Skyrim + `15` Dragonborn). |
 | `FLST` | `0xD0F` | `Apo_Prov_Bosmer_ForbiddenIngredientsList` | `45` produce forms (`Firewood01` + `44` `INGR`). |
 | `FLST` | `0xD10` | `Apo_Prov_Bosmer_VeggieFoodsList` | `25` `ALCH` plant-based food items. |

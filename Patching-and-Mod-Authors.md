@@ -58,7 +58,7 @@ All active self-cast and touch payload `SPEL` records set `SPIT` flag `0x200000`
 
 | Subsystem | Target | Hook Type | 1.5.97 (SE) | 1.6.1170 (AE) | 1.7.104 (AE) |
 |---|---|---|---|---|---|
-| Main update tick (`src/Racials.cpp`) | Main loop update call | `write_call<5>` | `35565 + 0x748` | `36564 + 0xC26` | `36564 + 0xC38` |
+| Main update tick (`src/Racials.cpp`) | Main loop update call | `write_call<5>` | `35565 + 0x743` | `36564 + 0xC26` | `36564 + 0xC38` |
 | Crosshair prompt (`src/GreenPact.cpp`) | `HUDData` `AddMessage` call | `write_call<5>` | `39535 + 0x289` | `40621 + 0x280` | `40621 + 0x280` |
 | Green Pact activation (`src/GreenPact.cpp`) | `TESFlora`, `TESObjectTREE`, `TESObjectACTI`, `TESFurniture` | vfunc `0x37` (`VTABLE[0]`) | CommonLib vtable | CommonLib vtable | CommonLib vtable |
 | Level-up spread (`src/LevelUpHook.cpp`) | `ConfirmLevelUpAttributeCallback` | vfunc `0x1` (`VTABLE[0]`) | CommonLib vtable | CommonLib vtable | CommonLib vtable |

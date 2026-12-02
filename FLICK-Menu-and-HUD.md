@@ -80,6 +80,6 @@ Each race gets its own emblem glyph, base/peak/crisis colour palette, stack cap,
 
 ## Appendix
 
-- **Threading model (`src/Menu.cpp`, `src/Hud.cpp`):** FLICK renders on its own draw thread. `MyBloodlinePage` dispatches at most one SKSE main-thread task every `250 ms` to build an immutable `Card` snapshot and swap a mutex-guarded `std::shared_ptr<const Card>`. Every button or toggle that mutates game state (`TESGlobal`, `ClearBosmerOathPenalty`, debug stack overrides) runs inside `SKSE::GetTaskInterface()->AddTask`.
+- **Threading model (`src/menu/`, `src/Hud.cpp`):** FLICK renders on its own draw thread. `MyBloodlinePage` dispatches at most one SKSE main-thread task every `250 ms` to build an immutable `Card` snapshot and swap a mutex-guarded `std::shared_ptr<const Card>`. Every button or toggle that mutates game state (`TESGlobal`, `ClearBosmerOathPenalty`, debug stack overrides) runs inside `SKSE::GetTaskInterface()->AddTask`.
 - **Atomic HUD handoff (`src/Hud.cpp`):** `TickHud` updates on the main thread every `0.1 s` and packs counter type, value, max, notch, flags, and 10-bit timer fraction into one `std::atomic<std::uint64_t>` so `CounterWidget::Draw` never reads a torn state or touches Skyrim forms.
 - **Typeface atlas:** Labels render from the pre-baked straight-alpha glyph atlas at `Data/Interface/Provenance/arcane_atlas.png` (Arcane Nine by Chequered Ink, 100% Free). If the PNG fails to load, `Hud.cpp` falls back cleanly to FLICK's bold font.
